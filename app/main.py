@@ -31,4 +31,4 @@ def predict(features: HouseFeatures):
     except Exception: 
         raise HTTPException(status_code=500, detail="Prediction Failed")
     print("Raw prediction:", prediction)
-    return {"predictied_price": round(float(prediction)*100000,2)}
+    return {"predicted_price": round(float(prediction)*100000,2)}
