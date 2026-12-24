@@ -4,4 +4,4 @@ jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps: 
-      - run: "hello from Github Actions"
+    - run: echo "hello from Github Actions"
