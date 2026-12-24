@@ -1,4 +1,4 @@
-from pathlib import path
+from pathlib import Path
 import yaml
 import joblib
 import numpy as np
@@ -58,7 +58,7 @@ def main():
                                 skops_trusted_types=["sklearn.tree._tree.Tree"],
                                 )
 
-        path(config["paths"]["model_output"]).parent.mkdir(parents=True, exist_ok=True)
+        Path(config["paths"]["model_output"]).parent.mkdir(parents=True, exist_ok=True)
         joblib.dump(model, config["paths"]["model_output"])
         print(f"Model saved to {config['paths']['model_output']}")
         
