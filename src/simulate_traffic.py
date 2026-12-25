@@ -10,10 +10,10 @@ _, X_test = train_test_split(data.data, test_size=config["data"]["test_size"],
                              random_state=config["data"]["random_state"])
 sample=X_test.sample(n=200,random_state=1)
 
-DRIFT=True
+DRIFT=False
 if DRIFT:
-    sample["MedInc"]=sample["MedInc"]*1.3
-    sample["HouseAge"]=sample["HouseAge"]+10
+    sample["MedInc"]=sample["MedInc"]*1.05
+    sample["HouseAge"]=sample["HouseAge"]+1
 
 
 accepted, rejected=0,0
