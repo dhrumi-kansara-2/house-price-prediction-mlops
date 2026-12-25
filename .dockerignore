@@ -4,3 +4,4 @@ mlartifacts/
 mlflow.db
 .git/
 __pycache__/
+logs/

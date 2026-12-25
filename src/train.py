@@ -9,12 +9,12 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
 
-
 def load_config(path="config.yaml"):
     with open(path) as f:
         return yaml.safe_load(f)
 
 def main():
+    
     config = load_config()
 
     mlflow.set_experiment("house-price-prediction")
@@ -38,6 +38,7 @@ def main():
                 max_depth=config["model"]["max_depth"],
                 random_state=config["model"]["random_state"]
             )
+        
         model.fit(X_train, y_train)
         train_preds = model.predict(X_train)
         train_rmse = np.sqrt(mean_squared_error(y_train, train_preds))
@@ -62,8 +63,6 @@ def main():
         joblib.dump(model, config["paths"]["model_output"])
         print(f"Model saved to {config['paths']['model_output']}")
         
-
-    
 if __name__ == "__main__":
     main()
 

@@ -5,3 +5,4 @@ mlruns/
 .env
 mlflow.db
 mlartifacts/
+logs/
