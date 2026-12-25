@@ -11,7 +11,7 @@ config=load_config()
 data=fetch_california_housing(as_frame=True)
 reference,_=train_test_split(data.data, test_size=config["data"]["test_size"], random_state=config["data"]["random_state"])
 
-log_path=sys.args[1] if len(sys.argv) > 1 else "logs/predictions.csv"
+log_path=sys.argv[1] if len(sys.argv) > 1 else "logs/predictions.csv"
 current=pd.read_csv(log_path).drop(columns=["timestamps","predicted_price"])
 print(f"Refrences: {len(reference)} rows, Current: {len(current)} rows")
 
