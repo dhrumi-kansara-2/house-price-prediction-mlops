@@ -27,11 +27,15 @@ def main():
         test_size=config["data"]["test_size"],
         random_state=config["data"]["random_state"]
     )
+    if config["data"]["drop_capped"]:
+        keep=y_train<5.0
+        X_train, y_train= X_train[keep], y_train[keep]
 
     with mlflow.start_run():
 
         mlflow.log_params(config["model"])
         mlflow.log_param("test_size", config["data"]["test_size"])
+        mlflow.log_param("drop_capped", config["data"]["drop_capped"])
 
         model=RandomForestRegressor(
                 n_estimators=config["model"]["n_estimators"],
@@ -44,15 +48,20 @@ def main():
         train_rmse = np.sqrt(mean_squared_error(y_train, train_preds))
         print(f"Train RMSE: {train_rmse:.4f}")
         
-        preds=model.predict(X_test)
+        preds=model.predict(X_test) 
         rmse=np.sqrt(mean_squared_error(y_test,preds))
         r2=r2_score(y_test, preds)
         print(f"RMSE: {rmse: .4f}")
         print(f"R2: {r2: .4f}")
 
+        uncapped=(y_test<5.0).to_numpy()
+        rmse_uncapped=np.sqrt(mean_squared_error(y_test[uncapped], preds[uncapped]))
+        print(f"RMSE (uncapped test rows): {rmse_uncapped: .4f}")
+
         mlflow.log_metric("rmse",rmse)
         mlflow.log_metric("r2",r2)
         mlflow.log_metric("train_rmse",train_rmse)
+        mlflow.log_metric("rmse_uncapped", rmse_uncapped)
 
         mlflow.sklearn.log_model(model,
                                 name="model",            

@@ -6,3 +6,4 @@ mlflow.db
 __pycache__/
 logs/
 reports/
+timeline.txt
