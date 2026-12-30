@@ -1,7 +1,5 @@
 # House Price Prediction – MLOps Pipeline
 
-![CI](https://github.com/YOUR-USERNAME/house-price-prediction-mlops/actions/workflows/ci.yml/badge.svg)
-
 I built this project to learn MLOps by taking a simple model all the way from a training script to a tested, containerized and monitored API.
 
 The model is a random forest trained on the California Housing dataset. Most of the work went into the pipeline around it:
@@ -20,7 +18,7 @@ Test RMSE is 0.506 (about $50k typical error) and R² is 0.805, using 100 trees 
 
 To test the monitoring, I simulated traffic where incomes went up 30% and every house was 10 years older. Evidently flagged both features (drift scores of 0.44 for `MedInc` and 0.80 for `HouseAge`). Normal traffic didn't trigger dataset drift.
 
-![Drift report](docs/images/drift_report.png)
+ 
 
 ## Project structure
 
